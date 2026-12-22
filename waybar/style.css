@@ -1,0 +1,112 @@
+/* =========================================
+   ЦВЕТОВАЯ ПАЛИТРА GENTOO
+   ========================================= */
+@define-color bg_gentoo #2D243D;         /* Темно-фиолетовый фон */
+@define-color fg_gentoo #DDDAEC;         /* Светло-серый текст */
+@define-color purple_accent #6E56AF;     /* Яркий фиолетовый (акценты) */
+@define-color green_accent #73D216;      /* Зеленый (время, батарея) */
+@define-color red_accent #D9534F;        /* Красный (громкость, ошибки) */
+
+/* =========================================
+   ОБЩИЕ НАСТРОЙКИ И ШРИФТЫ
+   ========================================= */
+* {
+    /* Указываем шрифт с иконками первым, затем шрифт для текста */
+    font-family: "Symbols Nerd Font", "MesloLGS Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 14px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+/* =========================================
+   САМ БАР
+   ========================================= */
+window#waybar {
+    background-color: rgba(144, 132, 238, 0.4); 
+    color: @fg_gentoo;
+    border-bottom: 2px solid @purple_accent; /* Фиолетовая полоска снизу */
+}
+
+/* Расстояние между модулями */
+.modules-left, .modules-center, .modules-right {
+    margin: 0 10px;
+}
+
+/* =========================================
+   РАБОЧИЕ СТОЛЫ (Hyprland)
+   ========================================= */
+#workspaces button {
+    padding: 0 10px;
+    color: @fg_gentoo;
+    background-color: transparent;
+    border-radius: 6px;
+    margin: 4px 2px;
+    transition: all 0.3s ease;
+}
+
+#workspaces button:hover {
+    background-color: @purple_accent;
+}
+
+#workspaces button.active {
+    background-color: @purple_accent;
+    color: white;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background-color: @red_accent;
+    color: white;
+}
+
+/* =========================================
+   МОДУЛИ (Цвета и отступы)
+   ========================================= */
+#clock,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#battery,
+#tray {
+    padding: 0 12px;
+    margin: 4px 0;
+    background-color: rgba(255, 255, 255, 0.05); /* Легкая подсветка */
+    border-radius: 6px;
+}
+
+/* Конкретные цвета для модулей */
+#clock {
+    color: @green_accent;
+    font-weight: bold;
+}
+
+#network {
+    color: @purple_accent;
+}
+
+#pulseaudio {
+    color: @red_accent;
+}
+
+#cpu, #memory {
+    color: @fg_gentoo;
+}
+
+#battery {
+    color: @green_accent;
+}
+
+#battery.warning {
+    color: #F0C674; /* Желтый при низком заряде */
+}
+
+#battery.critical {
+    color: @red_accent; /* Красный при критическом заряде */
+}
+
+/* Трей */
+#tray {
+    padding: 0 10px;
+    background-color: transparent;
+}
